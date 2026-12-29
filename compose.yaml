@@ -1,0 +1,21 @@
+services:
+  train:
+    build: .
+    command: ["python", "-m", "src.train"]
+    working_dir: /app
+    environment:
+      ARTIFACT_DIR: /state/artifacts
+      MLFLOW_TRACKING_URI: sqlite:////state/mlflow.db
+      MLFLOW_ARTIFACT_ROOT: /state/mlruns
+    volumes:
+      - state:/state
+  api:
+    build: .
+    environment:
+      ARTIFACT_DIR: /state/artifacts
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - state:/state:ro
+volumes:
+  state:

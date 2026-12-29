@@ -64,3 +64,10 @@ htmlcov/
 
 # Local temp files
 tempCodeRunnerFile.py
+
+# Local model and experiment artifacts
+artifacts/
+mlruns/
+mlartifacts/
+mlflow.db*
+.venv/
